@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Website Gendhis </title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f0f4ff;
+      color: #3b1e33;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      background: #af1e92;
+      padding: 14px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    nav .logo {
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+    }
+
+    nav ul li a {
+      color: #febff3;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: #fff;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(135deg, #af1e94 0%, #f63bc7 100%);
+      color: #fff;
+      padding: 50px 40px;
+      text-align: center;
+    }
+
+    .hero h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .hero p  { font-size: 14px; color: #febfe3; }
+
+    /* ===== TAB NAVIGATION ===== */
+    .tab-nav {
+      max-width: 860px;
+      margin: 30px auto 0;
+      padding: 0 20px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 9px 20px;
+      border-radius: 8px;
+      border: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: #fff;
+      color: #8b6483;
+      border: 1.5px solid #e2e8f0;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      color: #fff;
+    }
+
+    .tab-btn[data-lang="python"].active    { background: #3b82f6; border-color: #3b82f6; }
+    .tab-btn[data-lang="cpp"].active       { background: #6366f1; border-color: #6366f1; }
+    .tab-btn[data-lang="java"].active      { background: #ef4444; border-color: #ef4444; }
+    .tab-btn[data-lang="javascript"].active{ background: #f59e0b; border-color: #f59e0b; color: #1e293b; }
+
+    .tab-btn[data-lang="python"]:hover     { background: #eff6ff; color: #1d4ed8; border-color: #3b82f6; }
+    .tab-btn[data-lang="cpp"]:hover        { background: #eef2ff; color: #4338ca; border-color: #6366f1; }
+    .tab-btn[data-lang="java"]:hover       { background: #fef2f2; color: #dc2626; border-color: #ef4444; }
+    .tab-btn[data-lang="javascript"]:hover { background: #fffbeb; color: #b45309; border-color: #f59e0b; }
+
+    /* ===== CONTENT ===== */
+    .content {
+      max-width: 860px;
+      margin: 24px auto 40px;
+      padding: 0 20px;
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* ===== LANG HEADER ===== */
+    .lang-header {
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+
+    .lang-header.python     { background: linear-gradient(135deg, #2563eb, #3b82f6); }
+    .lang-header.cpp        { background: linear-gradient(135deg, #4f46e5, #6366f1); }
+    .lang-header.java       { background: linear-gradient(135deg, #dc2626, #ef4444); }
+    .lang-header.javascript { background: linear-gradient(135deg, #d97706, #f59e0b); color: #1e293b; }
+
+    .lang-header h2 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+    .lang-header p  { font-size: 13px; opacity: 0.85; }
+
+    /* ===== MATERI CARD ===== */
+    .materi-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(30,64,175,0.08);
+      border-left: 4px solid;
+    }
+
+    .python     .materi-card { border-color: #3b82f6; }
+    .cpp        .materi-card { border-color: #6366f1; }
+    .java       .materi-card { border-color: #ef4444; }
+    .javascript .materi-card { border-color: #f59e0b; }
+
+    .materi-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #1e293b;
+    }
+
+    .materi-card p {
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    /* ===== CODE BLOCK ===== */
+    .code-block {
+      background: #1e293b;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .code-header {
+      background: #334155;
+      padding: 8px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .code-header span {
+      font-size: 12px;
+      color: #94a3b8;
+      font-family: 'Fira Code', monospace;
+    }
+
+    .code-header .copy-btn {
+      background: #475569;
+      color: #e2e8f0;
+      border: none;
+      padding: 3px 10px;
+      border-radius: 5px;
+      font-size: 11px;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      transition: background 0.2s;
+    }
+
+    .code-header .copy-btn:hover { background: #8b6486; }
+
+    pre {
+      padding: 16px;
+      overflow-x: auto;
+    }
+
+    code {
+      font-family: 'Fira Code', monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #e2e8f0;
+    }
+
+    /* syntax highlight colors */
+    .kw  { color: #c084fc; }  /* keyword */
+    .fn  { color: #60a5fa; }  /* function */
+    .str { color: #86efac; }  /* string */
+    .num { color: #fbbf24; }  /* number */
+    .cm  { color: #64748b; font-style: italic; } /* comment */
+    .tp  { color: #f9a8d4; }  /* type */
+
+    /* ===== OUTPUT ===== */
+    .output-block {
+      background: #0f172a;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 10px;
+    }
+
+    .output-block .label {
+      font-size: 11px;
+      color: #64748b;
+      margin-bottom: 6px;
+      font-family: 'Fira Code', monospace;
+    }
+
+    .output-block p {
+      font-family: 'Fira Code', monospace;
+      font-size: 13px;
+      color: #4ade80;
+      margin: 0;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #3b1e32;
+      color: #94a3b8;
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+    }
+
+    footer a { color: #fa60eb; text-decoration: none; }
+
+    @media (max-width: 580px) {
+      nav { padding: 14px 20px; }
+      .tab-btn { font-size: 13px; padding: 7px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">🎓 Materi Coding</div>
+    <ul>
+      <li><a href="portofolio.html">Home</a></li>
+      <li><a href="materi.html" class="active">Materi Coding</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>Ayo Belajar Coding!</h1>
+    <p>Belajar 4 bahasa pemrograman populer: Python, C++, Java, dan JavaScript</p>
+  </div>
+
+  <!-- TAB NAV -->
+  <div class="tab-nav">
+    <button class="tab-btn active" data-lang="python"     onclick="showTab('python')">🐍 Python</button>
+    <button class="tab-btn"        data-lang="cpp"        onclick="showTab('cpp')">⚙️ C++</button>
+    <button class="tab-btn"        data-lang="java"       onclick="showTab('java')">☕ Java</button>
+    <button class="tab-btn"        data-lang="javascript" onclick="showTab('javascript')">🌐 JavaScript</button>
+  </div>
+
+  <div class="content">
+
+    <!-- ==================== PYTHON ==================== -->
+    <div id="python" class="tab-content active python">
+      <div class="lang-header python">
+        <h2>🐍 Python</h2>
+        <p>Bahasa pemrograman yang simpel, mudah dipelajari, dan sangat populer untuk web, data science, dan AI.</p>
+      </div>
+
+      <div class="materi-card">
+        <h3>1. Hello World</h3>
+        <p>Program pertama yang selalu kita buat saat belajar bahasa baru. Menampilkan teks ke layar.</p>
+        <div class="code-block">
+          <div class="code-header">
+            <span>hello.py</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre><code><span class="fn">print</span>(<span class="str">"Hello, World!"</span>)
+<span class="fn">print</span>(<span class="str">"Halo, saya belajar Python!"</span>)</code></pre>
+        </div>
+        <div class="output-block">
+          <div class="label">Output:</div>
+          <p>Hello, World!</p>
+          <p>Halo, saya belajar Python!</p>
+        </div>
+      </div>
+
+      <div class="materi-card">
+        <h3>2. Variabel & Tipe Data</h3>
+        <p>Variabel digunakan untuk menyimpan data. Python bisa menentukan tipe data secara otomatis (dynamic typing).</p>
+        <div class="code-block">
+          <div class="code-header">
+            <span>variabel.py</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre><code><span class="cm"># Tipe data dasar</span>
+nama   = <span class="str">"Rizky"</span>         <span class="cm"># String</span>
+umur   = <span class="num">17</span>              <span class="cm"># Integer</span>
+nilai  = <span class="num">98.5</span>            <span class="cm"># Float</span>
+lulus  = <span class="kw">True</span>            <span class="cm"># Boolean</span>
+
+<span class="fn">print</span>(<span class="str">"Nama :"</span>, nama)
+<span class="fn">print</span>(<span class="str">"Umur :"</span>, umur)
+<span class="fn">print</span>(<span class="str">"Nilai:"</span>, nilai)
+<span class="fn">print</span>(<span class="str">"Lulus:"</span>, lulus)</code></pre>
+        </div>
+        <div class="output-block">
+          <div class="label">Output:</div>
+          <p>Nama : Rizky</p>
+          <p>Umur : 17</p>
+          <p>Nilai: 98.5</p>
+          <p>Lulus: True</p>
+        </div>
+      </div>
+
+      <div class="materi-card">
+        <h3>3. Percabangan (if-else)</h3>
+        <p>Digunakan untuk membuat keputusan berdasarkan kondisi tertentu.</p>
+        <div class="code-block">
+          <div class="code-header">
+            <span>percabangan.py</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre><code>nilai = <span class="num">85</span>
+
+<span class="kw">if</span> nilai >= <span class="num">90</span>:
+    <span class="fn">print</span>(<span class="str">"Grade: A - Sangat Baik"</span>)
+<span class="kw">elif</span> nilai >= <span class="num">75</span>:
+    <span class="fn">print</span>(<span class="str">"Grade: B - Baik"</span>)
+<span class="kw">elif</span> nilai >= <span class="num">60</span>:
+    <span class="fn">print</span>(<span class="str">"Grade: C - Cukup"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"Grade: D - Perlu Belajar Lagi"</span>)</code></pre>
+        </div>
+        <div class="output-block">
+          <div class="label">Output:</div>
+          <p>Grade: B - Baik</p>
+        </div>
+      </div>
+
+      <div class="materi-card">
+        <h3>4. Perulangan (for loop)</h3>
+        <p>Digunakan untuk mengulangi blok kode beberapa kali.</p>
+        <div class="code-block">
+          <div class="code-header">
+            <span>perulangan.py</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre><code><span class="cm"># Cetak angka 1 sampai 5</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">6</span>):
+    <span class="fn">print</span>(<span class="str">f"Angka ke-{i}"</span>)
+
+<span class="cm"># Iterasi list</span>
+buah = [<span class="str">"Apel"</span>, <span class="str">"Mangga"</span>, <span class="str">"Jeruk"</span>]
+<span class="kw">for</span> b <span class="kw">in</span> buah:
+    <span class="fn">print</span>(<span class="str">"Buah:"</span>, b)</code></pre>
+        </div>
+        <div class="output-block">
+          <div class="label">Output:</div>
+          <p>Angka ke-1 · Angka ke-2 · Angka ke-3 · ...</p>
+          <p>Buah: Apel · Buah: Mangga · Buah: Jeruk</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== C++ ==================== -->
+    <div id="cpp" class="tab-content cpp">
+      <div class="lang-header cpp">
+        <h2>⚙️ C++</h2>
+        <p>Bahasa pemrograman yang powerful, digunakan untuk sistem operasi, game engine, dan aplikasi performa tinggi.</p>
+      </div>
+
+      <div class="materi-card">
+        <h3>1. Hello World</h3>
+        <p>Struktur dasar program C++. Setiap program C++ memiliki fungsi <code style="background:#f1f5f9;color:#1e40af;padding:2px 6px;border-radius:4px;">main()</code> sebagai titik awal eksekusi.</p>
+        <div class="code-block">
+          <div class="code-header">
+            <span>hello.cpp</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre><code><span class="cm">// Program Hello World C++</span>
+<span class="kw">#include</span> <span class="str">&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="tp">int</span> <span class="fn">main</span>() {
+    cout &lt;&lt; <span class="str">"Hello, World!"</span> &lt;&lt; endl;
+    cout &lt;&lt; <span class="str">"Belajar C++ itu seru!"</span> &lt;&lt; endl;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+        </div>
+        <div class="output-block">
+          <div class="label">Output:</div>
+          <p>Hello, World!</p>
+          <p>Belajar C++ itu seru!</p>
+        </div>
+      </div>
+
+      <div class="materi-card">
+        <h3>2. Variabel & Tipe Data</h3>
+        <p>Di C++, kita harus mendeklarasikan tipe data sebelum menggunakan variabel (static typing).</p>
+        <div class="code-block">
+          <div class="code-header">
+            <span>variabel.cpp</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre><code><span class="kw">#include</span> <span class="str">&lt;iostream&gt;</span>
+<span class="kw">#include</span> <span class="str">&lt;string&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="tp">int</span> <span class="fn">main</span>() {
+    <span class="tp">string</span> nama  = <span class="str">"Rizky"</span>;
+    <span class="tp">int</span>    umur  = <span class="num">17</span>;
+    <span class="tp">float</span>  nilai = <span class="num">98.5</span>;
+    <span class="tp">bool</span>   lulus = <span class="kw">true</span>;
+
+    cout &lt;&lt; <span class="str">"Nama : "</span> &lt;&lt; nama  &lt;&lt; endl;
+    cout &lt;&lt; <span class="str">"Umur : "</span> &lt;&lt; umur  &lt;&lt; endl;
+    cout &lt;&lt; <span class="str">"Nilai: "</span> &lt;&lt; nilai &lt;&lt; endl;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+        </div>
+        <div class="output-block">
+          <div class="label">Output:</div>
+          <p>Nama : Rizky</p>
+          <p>Umur : 17</p>
+          <p>Nilai: 98.5</p>
+        </div>
+      </div>
+
+      <div class="materi-card">
+        <h3>3. Percabangan (if-else)</h3>
+        <p>Struktur if-else di C++ hampir sama dengan bahasa lain, menggunakan kurung kurawal { } untuk blok kode.</p>
+        <div class="code-block">
+          <div class="code-header">
+            <span>percabangan.cpp</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre><code><span class="kw">#include</span> <span class="str">&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="tp">int</span> <span class="fn">main</span>() {
+    <span class="tp">int</span> nilai = <span class="num">85</span>;
+
+    <span class="kw">if</span> (nilai >= <span class="num">90</span>) {
+        cout &lt;&lt; <span class="str">"Grade: A"</span> &lt;&lt; endl;
+    } <span class="kw">else if</span> (nilai >= <span class="num">75</span>) {
+        cout &lt;&lt; <span class="str">"Grade: B"</span> &lt;&lt; endl;
+    } <span class="kw">else</span> {
+        cout &lt;&lt; <span class="str">"Grade: C"</span> &lt;&lt; endl;
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+        </div>
+        <div class="output-block">
+          <div class="label">Output:</div>
+          <p>Grade: B</p>
+        </div>
+      </div>
+
+      <div class="materi-card">
+        <h3>4. Perulangan (for loop)</h3>
+        <p>Loop di C++ menggunakan sintaks: <code style="background:#f1f5f9;color:#1e40af;padding:2px 6px;border-radius:4px;">for(init; kondisi; update)</code></p>
+        <div class="code-block">
+          <div class="code-header">
+            <span>perulangan.cpp</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre><code><span class="kw">#include</span> <span class="str">&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="tp">int</span> <span class="fn">main</span>() {
+    <span class="cm">// For loop biasa</span>
+    <span class="kw">for</span> (<span class="tp">int</span> i = <span class="num">1</span>; i &lt;= <span class="num">5</span>; i++) {
+        cout &lt;&lt; <span class="str">"Angka: "</span> &lt;&lt; i &lt;&lt; endl;
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+        </div>
+        <div class="output-block">
+          <div class="label">Output:</div>
+          <p>Angka: 1 · Angka: 2 · Angka: 3 · Angka: 4 · Angka: 5</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== JAVA ==================== -->
+    <div id="java" class="tab-content java">
+      <div class="lang-header java">
+        <h2>☕ Java</h2>
+        <p>Bahasa OOP yang kuat, platform-independent (Write Once Run Anywhere), banyak dipakai untuk aplikasi enterprise dan Android.</p>
+      </div>
+
+      <div class="materi-card">
+        <h3>1. Hello World</h3>
+        <p>Di Java, setiap program harus berada di dalam sebuah class. Nama class harus sama dengan nama file.</p>
+        <div class="code-block">
+          <div class="code-header">
+            <span>HelloWorld.java</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre><code><span class="cm">// Program Hello World Java</span>
+<span class="kw">public class</span> <span class="tp">HelloWorld</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        System.out.<span class="fn">println</span>(<span class="str">"Hello, World!"</span>);
+        System.out.<span class="fn">println</span>(<span class="str">"Belajar Java yuk!"</span>);
+    }
+}</code></pre>
+        </div>
+        <div class="output-block">
+          <div class="label">Output:</div>
+          <p>Hello, World!</p>
+          <p>Belajar Java yuk!</p>
+        </div>
+      </div>
+
+      <div class="materi-card">
+        <h3>2. Variabel & Tipe Data</h3>
+        <p>Java adalah bahasa strongly typed. Setiap variabel harus dideklarasikan dengan tipe datanya.</p>
+        <div class="code-block">
+          <div class="code-header">
+            <span>Variabel.java</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre><code><span class="kw">public class</span> <span class="tp">Variabel</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="tp">String</span>  nama  = <span class="str">"Rizky"</span>;
+        <span class="tp">int</span>     umur  = <span class="num">17</span>;
+        <span class="tp">double</span>  nilai = <span class="num">98.5</span>;
+        <span class="tp">boolean</span> lulus = <span class="kw">true</span>;
+
+        System.out.<span class="fn">println</span>(<span class="str">"Nama : "</span> + nama);
+        System.out.<span class="fn">println</span>(<span class="str">"Umur : "</span> + umur);
+        System.out.<span class="fn">println</span>(<span class="str">"Nilai: "</span> + nilai);
+        System.out.<span class="fn">println</span>(<span class="str">"Lulus: "</span> + lulus);
+    }
+}</code></pre>
+        </div>
+        <div class="output-block">
+          <div class="label">Output:</div>
+          <p>Nama : Rizky · Umur : 17 · Nilai: 98.5 · Lulus: true</p>
+        </div>
+      </div>
+
+      <div class="materi-card">
+        <h3>3. Percabangan (if-else)</h3>
+        <p>Struktur percabangan di Java menggunakan kurung kurawal dan kondisi di dalam tanda kurung.</p>
+        <div class="code-block">
+          <div class="code-header">
+            <span>Percabangan.java</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre><code><span class="kw">public class</span> <span class="tp">Percabangan</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="tp">int</span> nilai = <span class="num">85</span>;
+
+        <span class="kw">if</span> (nilai >= <span class="num">90</span>) {
+            System.out.<span class="fn">println</span>(<span class="str">"Grade: A - Sangat Baik"</span>);
+        } <span class="kw">else if</span> (nilai >= <span class="num">75</span>) {
+            System.out.<span class="fn">println</span>(<span class="str">"Grade: B - Baik"</span>);
+        } <span class="kw">else</span> {
+            System.out.<span class="fn">println</span>(<span class="str">"Grade: C - Cukup"</span>);
+        }
+    }
+}</code></pre>
+        </div>
+        <div class="output-block">
+          <div class="label">Output:</div>
+          <p>Grade: B - Baik</p>
+        </div>
+      </div>
+
+      <div class="materi-card">
+        <h3>4. Perulangan (for loop)</h3>
+        <p>Java mendukung for loop biasa dan enhanced for loop untuk iterasi array/koleksi.</p>
+        <div class="code-block">
+          <div class="code-header">
+            <span>Perulangan.java</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre><code><span class="kw">public class</span> <span class="tp">Perulangan</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="cm">// For loop biasa</span>
+        <span class="kw">for</span> (<span class="tp">int</span> i = <span class="num">1</span>; i &lt;= <span class="num">5</span>; i++) {
+            System.out.<span class="fn">println</span>(<span class="str">"Angka: "</span> + i);
+        }
+
+        <span class="cm">// Enhanced for loop</span>
+        <span class="tp">String</span>[] buah = {<span class="str">"Apel"</span>, <span class="str">"Mangga"</span>, <span class="str">"Jeruk"</span>};
+        <span class="kw">for</span> (<span class="tp">String</span> b : buah) {
+            System.out.<span class="fn">println</span>(<span class="str">"Buah: "</span> + b);
+        }
+    }
+}</code></pre>
+        </div>
+        <div class="output-block">
+          <div class="label">Output:</div>
+          <p>Angka: 1 ... Angka: 5</p>
+          <p>Buah: Apel · Buah: Mangga · Buah: Jeruk</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <div id="javascript" class="tab-content javascript">
+      <div class="lang-header javascript">
+        <h2>🌐 JavaScript</h2>
+        <p>Bahasa pemrograman utama web. Berjalan di browser, digunakan untuk membuat halaman web interaktif dan aplikasi modern.</p>
+      </div>
+
+      <div class="materi-card">
+        <h3>1. Hello World</h3>
+        <p>Di JavaScript, kita bisa menampilkan output ke konsol browser atau ke halaman web menggunakan berbagai cara.</p>
+        <div class="code-block">
+          <div class="code-header">
+            <span>hello.js</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre><code><span class="cm">// Tampilkan ke konsol browser</span>
+console.<span class="fn">log</span>(<span class="str">"Hello, World!"</span>);
+console.<span class="fn">log</span>(<span class="str">"Belajar JavaScript seru!"</span>);
+
+<span class="cm">// Tampilkan di halaman web</span>
+document.write(<span class="str">"&lt;h1&gt;Halo dari JavaScript!&lt;/h1&gt;"</span>);
+
+<span class="cm">// Tampilkan popup</span>
+<span class="fn">alert</span>(<span class="str">"Selamat datang!"</span>);</code></pre>
+        </div>
+        <div class="output-block">
+          <div class="label">Output (console):</div>
+          <p>Hello, World!</p>
+          <p>Belajar JavaScript seru!</p>
+        </div>
+      </div>
+
+      <div class="materi-card">
+        <h3>2. Variabel & Tipe Data</h3>
+        <p>JavaScript menggunakan <code style="background:#f1f5f9;color:#92400e;padding:2px 6px;border-radius:4px;">let</code>, <code style="background:#f1f5f9;color:#92400e;padding:2px 6px;border-radius:4px;">const</code>, dan <code style="background:#f1f5f9;color:#92400e;padding:2px 6px;border-radius:4px;">var</code> untuk mendeklarasikan variabel.</p>
+        <div class="code-block">
+          <div class="code-header">
+            <span>variabel.js</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre><code><span class="cm">// let = bisa diubah</span>
+<span class="kw">let</span> nama  = <span class="str">"Rizky"</span>;
+<span class="kw">let</span> umur  = <span class="num">17</span>;
+
+<span class="cm">// const = tidak bisa diubah</span>
+<span class="kw">const</span> sekolah = <span class="str">"SMK Negeri 1"</span>;
+<span class="kw">const</span> PI      = <span class="num">3.14159</span>;
+
+console.<span class="fn">log</span>(<span class="str">`Nama: ${nama}, Umur: ${umur}`</span>);
+console.<span class="fn">log</span>(<span class="str">`Sekolah: ${sekolah}`</span>);
+console.<span class="fn">log</span>(<span class="str">`Tipe nama: ${</span><span class="kw">typeof</span> nama<span class="str">}`</span>);</code></pre>
+        </div>
+        <div class="output-block">
+          <div class="label">Output:</div>
+          <p>Nama: Rizky, Umur: 17</p>
+          <p>Sekolah: SMK Negeri 1</p>
+          <p>Tipe nama: string</p>
+        </div>
+      </div>
+
+      <div class="materi-card">
+        <h3>3. Percabangan (if-else)</h3>
+        <p>JavaScript juga memiliki operator ternary sebagai alternatif if-else yang lebih singkat.</p>
+        <div class="code-block">
+          <div class="code-header">
+            <span>percabangan.js</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre><code><span class="kw">let</span> nilai = <span class="num">85</span>;
+
+<span class="cm">// If-else biasa</span>
+<span class="kw">if</span> (nilai >= <span class="num">90</span>) {
+    console.<span class="fn">log</span>(<span class="str">"Grade A - Sangat Baik"</span>);
+} <span class="kw">else if</span> (nilai >= <span class="num">75</span>) {
+    console.<span class="fn">log</span>(<span class="str">"Grade B - Baik"</span>);
+} <span class="kw">else</span> {
+    console.<span class="fn">log</span>(<span class="str">"Grade C - Cukup"</span>);
+}
+
+<span class="cm">// Ternary operator (singkat)</span>
+<span class="kw">let</span> status = nilai >= <span class="num">75</span> ? <span class="str">"LULUS"</span> : <span class="str">"TIDAK LULUS"</span>;
+console.<span class="fn">log</span>(<span class="str">"Status:"</span>, status);</code></pre>
+        </div>
+        <div class="output-block">
+          <div class="label">Output:</div>
+          <p>Grade B - Baik</p>
+          <p>Status: LULUS</p>
+        </div>
+      </div>
+
+      <div class="materi-card">
+        <h3>4. Perulangan (for loop)</h3>
+        <p>JavaScript mendukung berbagai jenis loop: for, while, for...of, dan forEach untuk array.</p>
+        <div class="code-block">
+          <div class="code-header">
+            <span>perulangan.js</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre><code><span class="cm">// For loop biasa</span>
+<span class="kw">for</span> (<span class="kw">let</span> i = <span class="num">1</span>; i &lt;= <span class="num">5</span>; i++) {
+    console.<span class="fn">log</span>(<span class="str">`Angka ke-${i}`</span>);
+}
+
+<span class="cm">// Loop array dengan for...of</span>
+<span class="kw">const</span> buah = [<span class="str">"Apel"</span>, <span class="str">"Mangga"</span>, <span class="str">"Jeruk"</span>];
+<span class="kw">for</span> (<span class="kw">const</span> b <span class="kw">of</span> buah) {
+    console.<span class="fn">log</span>(<span class="str">"Buah:"</span>, b);
+}
+
+<span class="cm">// forEach (cara modern)</span>
+buah.<span class="fn">forEach</span>(b => console.<span class="fn">log</span>(<span class="str">"→"</span>, b));</code></pre>
+        </div>
+        <div class="output-block">
+          <div class="label">Output:</div>
+          <p>Angka ke-1 ... Angka ke-5</p>
+          <p>Buah: Apel · Buah: Mangga · Buah: Jeruk</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end .content -->
+
+  <!-- FOOTER -->
+  <footer>
+    <p>©2026 || Gendhis Salma Adaninggar || UKK LEVEL II</p>
+    <p style="margin-top:6px;"><a href="portofolio.html">← Kembali ke Profil</a></p>
+  </footer>
+
+  <script>
+    function showTab(lang) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(lang).classList.add('active');
+      document.querySelector(`.tab-btn[data-lang="${lang}"]`).classList.add('active');
+      window.scrollTo({ top: 200, behavior: 'smooth' });
+    }
+
+    function copyCode(btn) {
+      const pre = btn.closest('.code-block').querySelector('pre');
+      const text = pre.innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = '✅ Copied!';
+        setTimeout(() => { btn.textContent = '📋 Copy'; }, 2000);
+      });
+    }
+  </script>
+
+</body>
+</html>
