@@ -1,52 +1,406 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Profil Gendhis</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Website Gendhis</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
   <style>
-    body { font-family: sans-serif; background: #f0f4ff; color: #3b1e31; margin: 0; }
-    nav { background: #af1e92; padding: 15px; text-align: center; color: #fff; }
-    nav a { color: #fff; margin: 0 10px; text-decoration: none; }
-    .hero { background: linear-gradient(to right, #af1e94, #f63bc7); color: #fff; padding: 40px; text-align: center; }
-    .section { max-width: 600px; margin: 20px auto; padding: 20px; }
-    .card { background: #fff; padding: 20px; border-radius: 10px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-    .tag { display: inline-block; background: #ffe1f5; color: #af1e92; padding: 5px 12px; border-radius: 15px; margin: 5px; font-size: 13px; }
-    input, textarea { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
-    button { background: #af1e92; color: #fff; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
-    footer { text-align: center; padding: 20px; font-size: 12px; color: #69475d; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f0f4ff;
+      color: #3b1e31;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      background: #af1e92;
+      padding: 14px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    nav .logo {
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+    }
+
+    nav ul li a {
+      color: #febff2;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: #fff;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(135deg, #af1e94 0%, #f63bc7 100%);
+      color: #fff;
+      padding: 70px 40px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: #febfe9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      margin: 0 auto 20px;
+      border: 4px solid #fff;
+    }
+
+    .hero h1 {
+      font-size: 30px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .hero p.subtitle {
+      font-size: 15px;
+      color: #febffc;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+
+    /* ===== SECTION ===== */
+    .section {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .section h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #af1e97;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 3px solid #f63bbb;
+      display: inline-block;
+    }
+
+    /* ===== CARD ===== */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 12px rgba(30,64,175,0.1);
+      margin-bottom: 20px;
+    }
+
+    .card p {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #69475d;
+    }
+
+    /* ===== ABOUT GRID ===== */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .info-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .info-item span:first-child {
+      font-size: 11px;
+      color: #b894b1;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .info-item span:last-child {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    /* ===== SKILL TAGS ===== */
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      background: #eff6ff;
+      color: #d81dbf;
+      border: 1px solid #febfef;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* ===== CONTACT FORM ===== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    input, textarea {
+      padding: 10px 14px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      color: #1e293b;
+      background: #f8fafc;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #f63be6;
+      background: #fff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .btn {
+      background: #af1e9e;
+      color: #fff;
+      border: none;
+      padding: 12px 32px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      transition: background 0.2s;
+      margin-top: 8px;
+    }
+
+    .btn:hover {
+      background: #d81daf;
+    }
+
+    /* ===== SOCIAL LINKS ===== */
+    .social-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #eff6ff;
+      border: 1px solid #febff7;
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #d81daf;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    .social-link:hover {
+      background: #fedbf9;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #3b1e38;
+      color: #b894b7;
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      margin-top: 40px;
+    }
+
+    footer a {
+      color: #fa60d9;
+      text-decoration: none;
+    }
+
+    @media (max-width: 580px) {
+      .info-grid, .contact-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: 1; }
+      nav { padding: 14px 20px; }
+      .hero { padding: 50px 20px; }
+    }
   </style>
 </head>
 <body>
 
-  <nav><b>Gendhis Salma</b> | <a href="index.html">Home</a> <a href="materi.html">Materi</a></nav>
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">🎓 Profil Saya </div>
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="materi.html">Materi Coding</a></li>
+    </ul>
+  </nav>
 
+  <!-- HERO -->
   <div class="hero">
+    <div class="avatar">👨‍💻</div>
     <h1>Gendhis Salma Adaninggar</h1>
-    <p>Siswa RPL · SMK Telkom Jakarta</p>
+    <p class="subtitle">Siswa RPL · SMK Telkom Jakarta</p>
+    <span class="badge">🏫 Kelas X TEL 8</span>
   </div>
 
+  <!-- ABOUT ME -->
   <div class="section">
+    <h2>👤 About Me</h2>
     <div class="card">
-      <h2>About Me</h2>
-      <p>Siswa kelas X RPL yang antusias belajar pemrograman dan pengembangan perangkat lunak.</p>
+      <p>
+        Halo! Nama saya <strong>Gendhis Salma Adaninggar</strong>, siswa kelas X Tel 8 jurusan Rekayasa Perangkat Lunak (RPL) di SMK Telkom Jakarta.
+        Saya sangat antusias dalam dunia pemrograman dan pengembangan perangkat lunak. 
+        Saya senang belajar hal-hal baru di bidang teknologi dan terus berusaha mengembangkan kemampuan coding saya setiap harinya. 🚀
+      </p>
     </div>
 
     <div class="card">
-      <h2>Skills</h2>
-      <div class="tag">Python</div> <div class="tag">Java</div> 
-      <div class="tag">JavaScript</div> <div class="tag">HTML & CSS</div>
-    </div>
-
-    <div class="card">
-      <h2>Contact</h2>
-      <input type="text" placeholder="Nama">
-      <textarea placeholder="Pesan"></textarea>
-      <button onclick="alert('Pesan terkirim!')">Kirim</button>
+      <div class="info-grid">
+        <div class="info-item">
+          <span>Nama Lengkap</span>
+          <span>Gendhis Salma Adaninggar</span>
+        </div>
+        <div class="info-item">
+          <span>Kelas</span>
+          <span>X Tel 8</span>
+        </div>
+        <div class="info-item">
+          <span>Sekolah</span>
+          <span>SMK Telkom Jakarta</span>
+        </div>
+        <div class="info-item">
+          <span>Jurusan</span>
+          <span>Rekayasa Perangkat Lunak</span>
+        </div>
+        <div class="info-item">
+          <span>Kota</span>
+          <span>Jakarta, Indonesia</span>
+        </div>
+        <div class="info-item">
+          <span>Hobi</span>
+          <span>Coding, Design, Membaca</span>
+        </div>
+      </div>
     </div>
   </div>
 
-  <footer>© 2026 Gendhis Salma Adaninggar</footer>
+  <!-- SKILLS -->
+  <div class="section">
+    <h2>💡 Skills</h2>
+    <div class="card">
+      <p style="margin-bottom:12px;">Bahasa pemrograman dan teknologi yang sedang saya pelajari:</p>
+      <div class="skill-tags">
+        <span class="tag">🐍 Python</span>
+        <span class="tag">☕ Java</span>
+        <span class="tag">🌐 JavaScript</span>
+        <span class="tag">🖥️ HTML & CSS</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="section">
+    <h2>📬 Contact</h2>
+    <div class="card">
+      <p style="margin-bottom:16px;">Hubungi saya melalui media sosial:</p>
+      <div class="social-links">
+        <a href="mailto:gendhis.adaninggar@gmail.com" class="social-link"> Gmail</a>
+        <a href="https://wa.me/6285695263171" class="social-link"> Whatsapp</a>
+        <a href="https://www.instagram.com/genndhisa/?utm_source=ig_web_button_share_sheet" class="social-link"> Instagram</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <p style="margin-bottom:16px; font-weight:600; color:#3b1e34;">Kirim Pesan</p>
+      <div class="contact-grid">
+        <div class="form-group">
+          <label for="nama">Nama</label>
+          <input type="text" id="nama" placeholder="Nama kamu..."/>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="email@kamu.com"/>
+        </div>
+        <div class="form-group full">
+          <label for="subjek">Subjek</label>
+          <input type="text" id="subjek" placeholder="Subjek pesan..."/>
+        </div>
+        <div class="form-group full">
+          <label for="pesan">Pesan</label>
+          <textarea id="pesan" placeholder="Tulis pesanmu di sini..."></textarea>
+        </div>
+      </div>
+      <button class="btn" onclick="alert('Pesan terkirim! Terima kasih 😊')">Kirim Pesan ✉️</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>©2026 || Gendhis Salma Adaninggar || UKK LEVEL II</p>
+    <p style="margin-top:6px;"><a href="materi.html">→ Lihat Materi Coding</a></p>
+  </footer>
 
 </body>
 </html>
